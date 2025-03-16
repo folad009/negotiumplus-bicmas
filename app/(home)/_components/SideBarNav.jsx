@@ -19,7 +19,7 @@ const SideBarNav = () => {
     },
     {
       id: 3,
-      name: "Settings",
+      name: "Manage Account",
       icon: ShipWheel,
       path: "/settings",
     },

@@ -53,17 +53,17 @@ const DefaultHeader = () => {
               }`}
             >
               <li>
-                <a className="py-4 transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600 lg:px-4" href="/browse">
+                <a className="py-4 transition-colors duration-300 hover:text-[#008080] focus:text-[#008080] lg:px-4" href="/browse">
                   Courses
                 </a>
               </li>
               <li>
-                <a className="py-4 transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600 lg:px-4" href="#">
+                <a className="py-4 transition-colors duration-300 hover:text-[#008080] focus:text-[#008080] lg:px-4" href="#">
                   FAQs
                 </a>
               </li>
               <li>
-                <a className="py-4 transition-colors duration-300 hover:text-emerald-500 focus:text-emerald-600 lg:px-4" href="#">
+                <a className="py-4 transition-colors duration-300 hover:text-[#008080] focus:text-[#008080] lg:px-4" href="#">
                   Contact
                 </a>
               </li>

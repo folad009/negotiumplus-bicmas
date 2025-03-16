@@ -1,96 +1,196 @@
+"use client"
+// import { useMotionValue, useTransform } from "framer-motion";
 import React from "react";
+import styled from "styled-components";
 
 const StatsSection = () => {
+  // const count = useMotionValue(0)
+  //const rounded = useTransform(() => Math.round(count.get()))
   return (
     <section className="text-[#9dcad2] body-font bg-[#008080]">
       <div className="container px-5 py-24 mx-auto">
         <div className="flex flex-col text-center w-full mb-4">
-          <h1 className="sm:text-3xl text-2xl font-medium title-font mb-4 text-[#9dcad2]">
-            Master Cleanse Reliac Heirloom
+          <h1 className="text-4xl font-bold font-sans mb-4 text-white">
+            Course Categories
           </h1>
-
         </div>
         <div className="flex flex-wrap -m-4 text-center">
           <div className="p-4 md:w-1/4 sm:w-1/2 w-full">
-            <div className="border-2 border-gray-200 px-4 py-6 rounded-lg">
-              <svg
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                className="text-[#9dcad2] w-12 h-12 mb-3 inline-block"
-                viewBox="0 0 24 24"
-              >
-                <path d="M8 17l4 4 4-4m-4-5v9"></path>
-                <path d="M20.88 18.09A5 5 0 0018 9h-1.26A8 8 0 103 16.29"></path>
-              </svg>
-              <h2 className="title-font font-medium text-3xl text-[#9dcad2]">
-                2.7K
-              </h2>
-              <p className="leading-relaxed">Downloads</p>
-            </div>
+            <StyledWrapper>
+              <div className="outer">
+                <div className="dot" />
+                <div className="card">
+                  <div className="ray" />
+                  <div className="text mb-3">Categories 1</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-black focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <div className="line topl" />
+                  <div className="line leftl" />
+                  <div className="line bottoml" />
+                  <div className="line rightl" />
+                </div>
+              </div>
+            </StyledWrapper>
           </div>
           <div className="p-4 md:w-1/4 sm:w-1/2 w-full">
-            <div className="border-2 border-gray-200 px-4 py-6 rounded-lg">
-              <svg
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                className="text-[#9dcad2] w-12 h-12 mb-3 inline-block"
-                viewBox="0 0 24 24"
-              >
-                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 00-3-3.87m-4-12a4 4 0 010 7.75"></path>
-              </svg>
-              <h2 className="title-font font-medium text-3xl text-[#9dcad2]">
-                1.3K
-              </h2>
-              <p className="leading-relaxed">Users</p>
-            </div>
+          <StyledWrapper>
+              <div className="outer">
+                <div className="dot" />
+                <div className="card">
+                  <div className="ray" />
+                  <div className="text mb-3">Category 2</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-black focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <div className="line topl" />
+                  <div className="line leftl" />
+                  <div className="line bottoml" />
+                  <div className="line rightl" />
+                </div>
+              </div>
+            </StyledWrapper>
           </div>
           <div className="p-4 md:w-1/4 sm:w-1/2 w-full">
-            <div className="border-2 border-gray-200 px-4 py-6 rounded-lg">
-              <svg
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                className="text-[#9dcad2] w-12 h-12 mb-3 inline-block"
-                viewBox="0 0 24 24"
-              >
-                <path d="M3 18v-6a9 9 0 0118 0v6"></path>
-                <path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"></path>
-              </svg>
-              <h2 className="title-font font-medium text-3xl text-[#9dcad2]">74</h2>
-              <p className="leading-relaxed">Files</p>
-            </div>
+          <StyledWrapper>
+              <div className="outer">
+                <div className="dot" />
+                <div className="card">
+                  <div className="ray" />
+                  <div className="text mb-3">Category 3</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-black focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <div className="line topl" />
+                  <div className="line leftl" />
+                  <div className="line bottoml" />
+                  <div className="line rightl" />
+                </div>
+              </div>
+            </StyledWrapper>
           </div>
           <div className="p-4 md:w-1/4 sm:w-1/2 w-full">
-            <div className="border-2 border-gray-200 px-4 py-6 rounded-lg">
-              <svg
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                className="text-[#9dcad2] w-12 h-12 mb-3 inline-block"
-                viewBox="0 0 24 24"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-              <h2 className="title-font font-medium text-3xl text-[#9dcad2]">46</h2>
-              <p className="leading-relaxed">Places</p>
-            </div>
+          <StyledWrapper>
+              <div className="outer">
+                <div className="dot" />
+                <div className="card">
+                  <div className="ray" />
+                  <div className="text mb-3">Category 4</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-black focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <div className="line topl" />
+                  <div className="line leftl" />
+                  <div className="line bottoml" />
+                  <div className="line rightl" />
+                </div>
+              </div>
+            </StyledWrapper>
           </div>
         </div>
       </div>
     </section>
   );
 };
+
+
+const StyledWrapper = styled.div`
+  .outer {
+    width: 300px;
+    height: 250px;
+    border-radius: 10px;
+    padding: 1px;
+    background: radial-gradient(circle 230px at 0% 0%, #ffffff, #0c0d0d);
+    position: relative;
+  }
+
+  .dot {
+    width: 5px;
+    aspect-ratio: 1;
+    position: absolute;
+    background-color: #fff;
+    box-shadow: 0 0 10px #ffffff;
+    border-radius: 100px;
+    z-index: 2;
+    right: 10%;
+    top: 10%;
+    animation: moveDot 6s linear infinite;
+  }
+
+  @keyframes moveDot {
+    0%,
+    100% {
+      top: 10%;
+      right: 10%;
+    }
+    25% {
+      top: 10%;
+      right: calc(100% - 35px);
+    }
+    50% {
+      top: calc(100% - 30px);
+      right: calc(100% - 35px);
+    }
+    75% {
+      top: calc(100% - 30px);
+      right: 10%;
+    }
+  }
+
+  .card {
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: 9px;
+    border: solid 1px #202222;
+    background-size: 20px 20px;
+    background: radial-gradient(circle 280px at 0% 0%, #444444, #0c0d0d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-direction: column;
+    color: #fff;
+  }
+  .ray {
+    width: 220px;
+    height: 45px;
+    border-radius: 100px;
+    position: absolute;
+    background-color: #c7c7c7;
+    opacity: 0.4;
+    box-shadow: 0 0 50px #fff;
+    filter: blur(10px);
+    transform-origin: 10%;
+    top: 0%;
+    left: 0;
+    transform: rotate(40deg);
+  }
+
+  .card .text {
+    font-weight: bolder;
+    font-size: 2rem;
+    background: linear-gradient(45deg, #000000 4%, #fff, #000);
+    background-clip: text;
+    color: transparent;
+  }
+
+  .line {
+    width: 100%;
+    height: 1px;
+    position: absolute;
+    background-color: #2c2c2c;
+  }
+  .topl {
+    top: 10%;
+    background: linear-gradient(90deg, #888888 30%, #1d1f1f 70%);
+  }
+  .bottoml {
+    bottom: 10%;
+  }
+  .leftl {
+    left: 10%;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(180deg, #747474 30%, #222424 70%);
+  }
+  .rightl {
+    right: 10%;
+    width: 1px;
+    height: 100%;
+  }
+`;
 
 export default StatsSection;

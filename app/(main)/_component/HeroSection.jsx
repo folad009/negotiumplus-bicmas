@@ -19,7 +19,9 @@ const HeroSection = () => {
             </p>
             <div className="flex justify-center">
               <button className="inline-flex text-white bg-[#008080] border-0 py-2 px-6 focus:outline-none hover:bg-[#008080] rounded text-lg">
-                View Courses
+                <a href="/browse">
+                  View Courses
+                </a>
               </button>
             </div>
           </div>
