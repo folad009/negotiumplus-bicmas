@@ -23,7 +23,7 @@ const DefaultHeader = () => {
               className="flex items-center gap-2 py-3 text-lg whitespace-nowrap focus:outline-none"
               href="#"
             >
-              BICMAS Institute
+              BICMAS Sales Academy
             </a>
 
             {/* Mobile Toggle Button */}
@@ -72,7 +72,7 @@ const DefaultHeader = () => {
             {/* Login/Logout Button (Right Side) */}
             <div className="ml-auto">
               {isSignedIn ? (
-                <div className=" inline">
+                <div className="inline-flex">
                   <span className="text-[14px] font-medium mr-4">Hello, {user.firstName}!</span>
                   <UserButton  />
                 </div>

@@ -44,9 +44,20 @@ const StartCourseSection = ({ courseDetail, userCourse }) => {
 
     return (
         <div>
+            <div className='mt-5 border rounded-lg p-4'>
+                <div className='mt-3'>
+                    <h3 className='text-md font-semibold mb-3'>Key Takeaways:</h3>
+                    <ul className='list-disc pl-5 text-[16px] leading-normal text-gray-900'>
+                        {courseDetail.keyTakeaways?.split('\n\n').map((item, index) => (
+                            <li key={index}>{item.replace('- ', '')}</li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
+
             {userCourse?.courseId ? 
                 <div className='mt-5 border rounded-lg p-2 text-center'>
-                <h2>Learn New Course on FMCG</h2>
+                <h2 className='font-bold'>{courseDetail.courseName}</h2>
                 <button 
                     className='p-2 w-full bg-[#008080] text-white rounded-lg text-[14px] mt-2' 
                     onClick={() => router.push('/view-course/'+courseDetail.id)}
@@ -57,7 +68,7 @@ const StartCourseSection = ({ courseDetail, userCourse }) => {
             }
             {!userCourse?.courseId ?
                 <div className='mt-5 border rounded-lg p-2 text-center'>
-                <h2>Learn New Course on FMCG</h2>
+                <h2 className='font-bold'>{courseDetail.courseName}</h2>
                 <button 
                     className='p-2 w-full bg-[#008080] text-white rounded-lg text-[14px] mt-2' 
                     onClick={startCourse}
@@ -65,6 +76,8 @@ const StartCourseSection = ({ courseDetail, userCourse }) => {
                     Start Course
                 </button>
             </div> : null}
+
+            
         </div>
     );
 };

@@ -49,7 +49,7 @@ const IframePlayer = ({ userCourse, activeChapter }) => {
   }
 
   return (
-    <div className="p-5">
+    <div className="p-5 bg-[#e5f2f2]">
       <iframe
         width="950"
         height="500"

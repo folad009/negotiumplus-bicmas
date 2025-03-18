@@ -40,6 +40,8 @@ export const getCourseById = async (id, userEmail) => {
         id
         courseDescription
         totalChapters
+        learningObjectives
+        keyTakeaways
         banner {
       url
     }

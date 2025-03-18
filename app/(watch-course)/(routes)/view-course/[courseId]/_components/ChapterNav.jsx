@@ -1,5 +1,6 @@
 import { CompletedChapterContext } from "@/app/_context/CompletedChapterContext";
 import { CheckCircle2, PauseCircle, PlayCircle } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useState, useContext } from "react";
 
 const ChapterNav = ({ course, useCourse, setActiveChapter }) => {
@@ -7,6 +8,7 @@ const ChapterNav = ({ course, useCourse, setActiveChapter }) => {
   const { completedChapter, setCompletedChapter } = useContext(
     CompletedChapterContext
   );
+  const router = useRouter();
 
   useEffect(() => {
     setActiveChapter(course?.chapter[0]);
@@ -17,9 +19,15 @@ const ChapterNav = ({ course, useCourse, setActiveChapter }) => {
   };
 
   return (
-    <div>
-      <div className="border-b p-5">
-        <h2 className="font-medium text-[20px]">{course.courseName}</h2>
+    <div className="min-h-screen">
+      <div className="border-b p-5 flex justify-between items-center">
+      <button
+          onClick={() => router.back()}
+          className="text-[16px] text-[#008080] hover:underline"
+        >
+          Back
+        </button>
+        <h2 className="font-medium text-[20px] text-center">{course.courseName}</h2>
       </div>
       <div>
         {course.chapter.map((chapter, index) => (

@@ -21,7 +21,7 @@ const Browse = () => {
 
   return (
     <div>
-      <CategoryFilter />
+      
       {courses ? <CourseList courses={courses} /> : null}
     </div>
   )

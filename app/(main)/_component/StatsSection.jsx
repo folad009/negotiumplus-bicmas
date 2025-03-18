@@ -8,21 +8,21 @@ const StatsSection = () => {
   //const rounded = useTransform(() => Math.round(count.get()))
   return (
     <section className="text-[#9dcad2] body-font bg-[#008080]">
-      <div className="container px-5 py-24 mx-auto">
+      <div className="px-3 py-24 mx-auto">
         <div className="flex flex-col text-center w-full mb-4">
           <h1 className="text-4xl font-bold font-sans mb-4 text-white">
             Course Categories
           </h1>
         </div>
-        <div className="flex flex-wrap -m-4 text-center">
+        <div className="flex flex-wrap text-center">
           <div className="p-4 md:w-1/4 sm:w-1/2 w-full">
             <StyledWrapper>
               <div className="outer">
                 <div className="dot" />
                 <div className="card">
                   <div className="ray" />
-                  <div className="text mb-3">Categories 1</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-black focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <div className="text mb-3">Frontline Sales Team</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
                   <div className="line topl" />
                   <div className="line leftl" />
                   <div className="line bottoml" />
@@ -37,8 +37,8 @@ const StatsSection = () => {
                 <div className="dot" />
                 <div className="card">
                   <div className="ray" />
-                  <div className="text mb-3">Category 2</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-black focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <div className="text mb-3">Frontline Sales Team</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
                   <div className="line topl" />
                   <div className="line leftl" />
                   <div className="line bottoml" />
@@ -53,8 +53,8 @@ const StatsSection = () => {
                 <div className="dot" />
                 <div className="card">
                   <div className="ray" />
-                  <div className="text mb-3">Category 3</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-black focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <div className="text mb-3">Middle Management</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
                   <div className="line topl" />
                   <div className="line leftl" />
                   <div className="line bottoml" />
@@ -69,8 +69,8 @@ const StatsSection = () => {
                 <div className="dot" />
                 <div className="card">
                   <div className="ray" />
-                  <div className="text mb-3">Category 4</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-black focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <div className="text mb-2">Senior Management</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
                   <div className="line topl" />
                   <div className="line leftl" />
                   <div className="line bottoml" />
@@ -92,7 +92,7 @@ const StyledWrapper = styled.div`
     height: 250px;
     border-radius: 10px;
     padding: 1px;
-    background: radial-gradient(circle 230px at 0% 0%, #ffffff, #0c0d0d);
+    background: radial-gradient(circle 230px at 0% 0%, #ffffff, #008080);
     position: relative;
   }
 
@@ -136,7 +136,7 @@ const StyledWrapper = styled.div`
     border-radius: 9px;
     border: solid 1px #202222;
     background-size: 20px 20px;
-    background: radial-gradient(circle 280px at 0% 0%, #444444, #0c0d0d);
+    background: radial-gradient(circle 280px at 0% 0%, #008080, #094f4f);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -149,7 +149,7 @@ const StyledWrapper = styled.div`
     height: 45px;
     border-radius: 100px;
     position: absolute;
-    background-color: #c7c7c7;
+    background-color: #e5f2f2;
     opacity: 0.4;
     box-shadow: 0 0 50px #fff;
     filter: blur(10px);
@@ -161,8 +161,9 @@ const StyledWrapper = styled.div`
 
   .card .text {
     font-weight: bolder;
-    font-size: 2rem;
-    background: linear-gradient(45deg, #000000 4%, #fff, #000);
+    font-size: 1.9rem;
+    line-heights: 0.5rem;
+    background: linear-gradient(45deg, #e5f2f2 4%, #fff, #008080);
     background-clip: text;
     color: transparent;
   }
@@ -175,21 +176,23 @@ const StyledWrapper = styled.div`
   }
   .topl {
     top: 10%;
-    background: linear-gradient(90deg, #888888 30%, #1d1f1f 70%);
+    background: linear-gradient(90deg, #008080 30%, #e5f2f2 70%);
   }
   .bottoml {
     bottom: 10%;
+    background: linear-gradient(180deg, #e5f2f2 30%, #008080 70%);
   }
   .leftl {
     left: 10%;
     width: 1px;
     height: 100%;
-    background: linear-gradient(180deg, #747474 30%, #222424 70%);
+    background: linear-gradient(180deg, #e5f2f2 30%, #008080 70%);
   }
   .rightl {
     right: 10%;
     width: 1px;
     height: 100%;
+    background: linear-gradient(180deg, #e5f2f2 30%, #008080 70%);
   }
 `;
 
