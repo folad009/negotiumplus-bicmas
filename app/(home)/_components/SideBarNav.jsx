@@ -1,9 +1,11 @@
 "use client";
 import { Layout, Mail, Search, ShipWheel } from "lucide-react";
-import Image from "next/image";
+import { useRouter } from "next/navigation"; // For Next.js App Router
 import React, { useState } from "react";
 
 const SideBarNav = () => {
+  const router = useRouter(); // Initialize router
+
   const menuList = [
     {
       id: 1,
@@ -21,7 +23,7 @@ const SideBarNav = () => {
       id: 3,
       name: "Manage Account",
       icon: ShipWheel,
-      path: "/settings",
+      path: "/manage-account",
     },
     {
       id: 4,
@@ -33,6 +35,11 @@ const SideBarNav = () => {
 
   const [activeIndex, setActiveIndex] = useState(0);
 
+  const handleNavigation = (path, index) => {
+    setActiveIndex(index);
+    router.push(path); // Navigate to the selected path
+  };
+
   return (
     <div className="h-full bg-white border-r flex flex-col overflow-y-auto shadow-md">
       <div className="p-5 border-b text-2xl text-center font-bold text-[#008080]">
@@ -41,11 +48,11 @@ const SideBarNav = () => {
       <div className="flex flex-col">
         {menuList.map((item, index) => (
           <div
-            className={`flex gap-2 items-center p-4 px-6 text-gray-500 hover:bg-[#008080] hover:text-white cursor-pointer ${
-              activeIndex === index ? "bg-[#008080] text-white" : null
-            }`}
-            onClick={() => setActiveIndex(index)}
             key={item.id}
+            className={`flex gap-2 items-center p-4 px-6 text-gray-500 hover:bg-[#008080] hover:text-white cursor-pointer ${
+              activeIndex === index ? "bg-[#008080] text-white" : ""
+            }`}
+            onClick={() => handleNavigation(item.path, index)}
           >
             <item.icon />
             <h2>{item.name}</h2>

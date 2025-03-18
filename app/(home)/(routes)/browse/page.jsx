@@ -1,6 +1,5 @@
 "use client"
 import React, { useEffect, useState } from 'react'
-import CategoryFilter from './_components/CategoryFilter'
 import { getCourseList } from '@/app/_services'
 import CourseList from './_components/CourseList'
 
@@ -21,7 +20,6 @@ const Browse = () => {
 
   return (
     <div>
-      
       {courses ? <CourseList courses={courses} /> : null}
     </div>
   )
