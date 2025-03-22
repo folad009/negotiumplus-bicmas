@@ -5,9 +5,8 @@ import { markCompletedChapter } from "@/app/_services";
 
 const IframePlayer = ({ userCourse, activeChapter }) => {
   //console.log("Active Chapter:", activeChapter); // Debugging
-   const { completedChapter, setCompletedChapter } = useContext(
-    CompletedChapterContext
-  );
+  const { completedChapter = [], setCompletedChapter } = useContext(CompletedChapterContext);
+
 
   const isChapterCompleted = (chapterId) => {
     return completedChapter.find((item) => item.chapterId == chapterId);
@@ -21,15 +20,12 @@ const IframePlayer = ({ userCourse, activeChapter }) => {
     if(!completedChapter?.length) {
       setCompletedChapter([])
     }
-    completedChapter ?  setCompletedChapter(
+    
+    setCompletedChapter(
       [...completedChapter, {
-        chapterId: activeChapter?.chapterNumber+""
+        chapterId: activeChapter?.chapterNumber + ""
       }]
-    ) : setCompletedChapter([
-      {
-        chapterId: activeChapter?.chapterNumber+""
-      }
-    ])
+    ) 
 
     console.log(completedChapter)
     console.log("🚀 Debugging userCourse:", userCourse);
@@ -38,9 +34,12 @@ const IframePlayer = ({ userCourse, activeChapter }) => {
 
 
 
-    await markCompletedChapter(userCourse[0]?.id, activeChapter?.chapterNumber).then(resp => {
-      console.log(resp)
-    }); // Call to server to mark chapter as completed
+    try {
+      const response = await markCompletedChapter(userCourse[0]?.id, activeChapter?.chapterNumber);
+      console.log("Server Response:", response);
+    } catch (error) {
+      console.error("Error marking chapter completed:", error);
+    }
 
   }
 
@@ -65,9 +64,7 @@ const IframePlayer = ({ userCourse, activeChapter }) => {
           >
           <CheckCircle2 /> <h2>Mark Completed</h2>
         </button> : null } 
-        {/*<button className="text-[#008080] border border-[#008080] p-2 px-5 rounded-lg flex gap-2 hover:bg-[#e5f2f2] transition-all delay-75">
-           <XCircle /> <h2>Mark Incompleted</h2>
-        </button>*/}
+
       </div>
     </div>
   );

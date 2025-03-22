@@ -8,37 +8,31 @@ const StartCourseSection = ({ courseDetail, userCourse }) => {
 
     const router = useRouter();
 
+
     const startCourse = async () => {
         if (!isLoaded || !user?.primaryEmailAddress?.emailAddress) {
-            console.error("User is not authenticated or still loading!");
+            console.error("🚨 User is not authenticated!");
             return;
         }
-
+    
         if (!courseDetail?.id) {
-            console.error("Course ID is missing!");
+            console.error("🚨 Course ID is missing!");
             return;
         }
-
-        try {
-            // console.log("Starting course for:", user.primaryEmailAddress.emailAddress);
-
-            const resp = await StartCourse(courseDetail.id, user?.primaryEmailAddress?.emailAddress);
-            console.log("Start Course Response =>", resp);
-
-            if (resp?.createUserEnrollCourse?.id) {
-                console.log("Publishing course with ID:", resp.createUserEnrollCourse.id);
-                const publishResp = await PublishCourse(resp?.createUserEnrollCourse?.id);
-                console.log(publishResp);
-                if(publishResp) {
-                    router.push('/view-course/'+courseDetail.id)
-                }
-            } else {
-                console.error("Failed to retrieve course enrollment ID from response.");
-            }
-        } catch (error) {
-            console.error("Error in startCourse function:", error);
+    
+        console.log("✅ Calling StartCourse with:", { courseId: courseDetail.id, userEmail: user.primaryEmailAddress.emailAddress });
+    
+        const resp = await StartCourse(courseDetail.id, user.primaryEmailAddress.emailAddress);
+    
+        if (resp) {
+            console.log("✅ Enrollment successful, received ID:", resp);
+            router.push(`/view-course/${courseDetail.id}`);
+        } else {
+            console.error("❌ Enrollment failed.");
         }
     };
+    
+    
 
     if (!courseDetail) return null; // Prevent rendering if course data is missing
 

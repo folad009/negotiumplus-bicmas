@@ -1,10 +1,11 @@
 "use client";
 import { Layout, Mail, Search, ShipWheel } from "lucide-react";
-import { useRouter } from "next/navigation"; // For Next.js App Router
-import React, { useState } from "react";
+import { usePathname, useRouter } from "next/navigation"; 
+import React, { useEffect, useState } from "react";
 
 const SideBarNav = () => {
-  const router = useRouter(); // Initialize router
+  const router = useRouter(); 
+  const pathname = usePathname();
 
   const menuList = [
     {
@@ -35,9 +36,16 @@ const SideBarNav = () => {
 
   const [activeIndex, setActiveIndex] = useState(0);
 
+  useEffect(() => {
+    const currentIndex = menuList.findIndex((item) => item.path === pathname)
+    if (currentIndex !== -1) {
+      setActiveIndex(currentIndex);
+    }
+  }, [pathname]);
+
   const handleNavigation = (path, index) => {
     setActiveIndex(index);
-    router.push(path); // Navigate to the selected path
+    router.push(path); 
   };
 
   return (

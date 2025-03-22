@@ -21,7 +21,7 @@ const StatsSection = () => {
                 <div className="dot" />
                 <div className="card">
                   <div className="ray" />
-                  <div className="text mb-3">Frontline Sales Team</div>
+                  <div className="text mb-3">General <br/> Courses</div>
                   <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
                   <div className="line topl" />
                   <div className="line leftl" />
