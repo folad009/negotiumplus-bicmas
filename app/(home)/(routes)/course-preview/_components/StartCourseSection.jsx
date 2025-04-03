@@ -1,77 +1,75 @@
 import { PublishCourse, StartCourse } from '@/app/_services';
 import { useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
-import React from 'react';
+import React, { useCallback } from 'react';
 
-const StartCourseSection = ({ courseDetail, userCourse }) => {
-    const { user, isLoaded } = useUser(); // Ensure user is loaded
-
+const StartCourseSection = ({ courseDetail, userCourse, fetchUserEnrolledCourses }) => {
+    const { user, isLoaded } = useUser();
     const router = useRouter();
 
-
-    const startCourse = async () => {
+    const startCourse = useCallback(async () => {
         if (!isLoaded || !user?.primaryEmailAddress?.emailAddress) {
             console.error("🚨 User is not authenticated!");
             return;
         }
-    
+
         if (!courseDetail?.id) {
             console.error("🚨 Course ID is missing!");
             return;
         }
-    
-        console.log("✅ Calling StartCourse with:", { courseId: courseDetail.id, userEmail: user.primaryEmailAddress.emailAddress });
-    
-        const resp = await StartCourse(courseDetail.id, user.primaryEmailAddress.emailAddress);
-    
-        if (resp) {
-            console.log("✅ Enrollment successful, received ID:", resp);
-            router.push(`/view-course/${courseDetail.id}`);
-        } else {
-            console.error("❌ Enrollment failed.");
-        }
-    };
-    
-    
 
-    if (!courseDetail) return null; // Prevent rendering if course data is missing
+        try {
+            console.log("📢 Starting course for:", user.primaryEmailAddress.emailAddress);
+
+            const enrollResponse = await StartCourse(courseDetail.id, user.primaryEmailAddress.emailAddress);
+            const enrollId = enrollResponse?.createUserEnrollCourse?.id;
+
+            if (!enrollId) {
+                console.error("❌ Failed to retrieve course enrollment ID.");
+                return;
+            }
+
+            console.log("✅ Successfully enrolled! Publishing course with ID:", enrollId);
+
+            const publishResp = await PublishCourse(enrollId);
+
+            if (!publishResp?.publishUserEnrollCourse?.id) {
+                console.error("❌ Course publishing failed.");
+                return;
+            }
+
+            console.log("✅ Course Published! Redirecting...");
+
+            await fetchUserEnrolledCourses?.();
+
+            router.push(`/view-course/${courseDetail.id}`);
+        } catch (error) {
+            console.error("⚠️ Error in startCourse function:", error);
+        }
+    }, [isLoaded, user, courseDetail, fetchUserEnrolledCourses, router]);
+
+    if (!courseDetail) return null;
 
     return (
         <div>
-            <div className='mt-5 border rounded-lg p-4'>
-                <div className='mt-3'>
-                    <h3 className='text-md font-semibold mb-3'>Key Takeaways:</h3>
-                    <ul className='list-disc pl-5 text-[16px] leading-normal text-gray-900'>
-                        {courseDetail.keyTakeaways?.split('\n\n').map((item, index) => (
-                            <li key={index}>{item.replace('- ', '')}</li>
-                        ))}
-                    </ul>
-                </div>
+            <div className='border rounded-lg p-4'>
+                <h3 className='text-md font-semibold mb-3'>Key Takeaways:</h3>
+                <ul className='list-disc pl-5 text-[13px] leading-normal text-gray-900'>
+                    {courseDetail.keyTakeaways?.split('\n\n').map((item, index) => (
+                        <li key={index}>{item.replace('- ', '')}</li>
+                    ))}
+                </ul>
             </div>
 
-            {userCourse?.courseId ? 
-                <div className='mt-5 border rounded-lg p-2 text-center'>
+            <div className='mt-5 border rounded-lg p-2 text-center'>
                 <h2 className='font-bold'>{courseDetail.courseName}</h2>
                 <button 
                     className='p-2 w-full bg-[#008080] text-white rounded-lg text-[14px] mt-2' 
-                    onClick={() => router.push('/view-course/'+courseDetail.id)}
+                    onClick={userCourse?.courseId ? () => router.push(`/view-course/${courseDetail.id}`) : startCourse}
                 >
-                    Continue
+                    {userCourse?.courseId ? 'Continue' : 'Start Course'}
                 </button>
-            </div> : null
-            }
-            {!userCourse?.courseId ?
-                <div className='mt-5 border rounded-lg p-2 text-center'>
-                <h2 className='font-bold'>{courseDetail.courseName}</h2>
-                <button 
-                    className='p-2 w-full bg-[#008080] text-white rounded-lg text-[14px] mt-2' 
-                    onClick={startCourse}
-                >
-                    Start Course
-                </button>
-            </div> : null}
-
-            
+            </div>
         </div>
     );
 };

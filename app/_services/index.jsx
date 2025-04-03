@@ -25,20 +25,16 @@ export const getCourseList = async () => {
 };
 
 export const getCourseById = async (id, userEmail) => {
-  // console.log("API Response from getCourseById:", getCourseById);
   const query =
     gql`
     query course {
-      courseList(where: { id: "` +
-    id +
-    `" }) {
+      courseList(where: { id: "`+id+`" }) {
         chapter (first: 20) {
           ... on Chapter {
             id
             name
             chapterNumber
             iframeUrl
-            videoId
           }
         }
         courseName
@@ -48,14 +44,10 @@ export const getCourseById = async (id, userEmail) => {
         learningObjectives
         keyTakeaways
         banner {
-      url
-    }
+          url
+        }
       }
-      userEnrollCourses(where: {courseId: "` +
-    id +
-    `", userEmail: "` +
-    userEmail +
-    `"}) {
+      userEnrollCourses(where: {courseId: "`+id+`", userEmail: "`+userEmail+`"}) {
         courseId
         userEmail
         id
@@ -76,13 +68,9 @@ export const StartCourse = async (courseId, userEmail) => {
   const mutationQuery =
     gql`
   mutation StartCourse {
-createUserEnrollCourse(data: {courseId: "` +
-    courseId +
-    `", userEmail: "` +
-    userEmail +
-    `"}) {
-  id
-}
+  createUserEnrollCourse(data: {courseId: "`+courseId+`", userEmail: "`+userEmail+`"}) {
+   id
+  }
 }
 `;
   const result = await request(MASTER_URL, mutationQuery);
@@ -90,16 +78,29 @@ createUserEnrollCourse(data: {courseId: "` +
 };
 
 export const PublishCourse = async (id) => {
-  const mutationQuery = gql `
-    mutation StartCourse {
-  publishUserEnrollCourse(where: {id: "`+id+`"}) {
-    id
+  const mutationQuery = gql`
+    mutation StartCourse($id: ID!) {
+      publishUserEnrollCourse(where: {id: $id}) {
+        id
+      }
+    }
+  `;
+
+  try {
+    const variables = { id };
+    const result = await request(MASTER_URL, mutationQuery, variables);
+
+    if (!result?.publishUserEnrollCourse?.id) {
+      throw new Error("❌ Failed to publish course");
+    }
+
+    console.log("✅ Course Published:", result.publishUserEnrollCourse.id);
+    return result;
+  } catch (error) {
+    console.error("⚠️ Error in PublishCourse:", error);
+    return null;
   }
-}
-  `
-  const result = await request(MASTER_URL, mutationQuery);
-  return result;
-}
+};
 
 export const markCompletedChapter = async (recordId, chapterNumber) => {
   const mutationQuery = gql`
@@ -124,25 +125,55 @@ export const markCompletedChapter = async (recordId, chapterNumber) => {
 }
 
 export const GetUserCourseList = async (userEmail) => {
-  const query =  gql `
-  query UserCourseList {
-  userEnrollCourses(where: {userEmail: "`+userEmail+`"}) {
-    courseList {
-      courseName
-      id
-      keyTakeaways
-      learningObjectives
-      totalChapters
-      tag
-      banner {
-        url
+  const query = gql`
+    query UserCourseList($email: String!) {
+      userEnrollCourses(where: { userEmail: $email }) {
+        courseList {
+          courseName
+          id
+          keyTakeaways
+          learningObjectives
+          totalChapters
+          tag
+          banner { url }
+          courseDescription
+        }
       }
-      courseDescription
     }
-  }
-}
   `;
 
-  const result = await request(MASTER_URL, query);
-  return result;
+  try {
+    const variables = { email: userEmail };
+    const result = await request(MASTER_URL, query, variables);
+    
+    console.log("Fetched User Courses:", result); // Debugging log
+
+    return result;
+  } catch (error) {
+    console.error("Error fetching user courses:", error);
+    return null;
+  }
 };
+
+export const GetUserEnrollCourseId = async (userEmail) => {
+  const query = gql`
+    query GetUserEnrollCourseId($email: String!) {
+      userEnrollCourses(where: { userEmail: $email }) {
+        id
+      }
+    }
+  `;
+
+  try {
+    const variables = { email: userEmail };
+    const result = await request(MASTER_URL, query, variables);
+    
+    console.log("User Enrollment ID:", result);
+    return result?.userEnrollCourses?.[0]?.id || null;
+  } catch (error) {
+    console.error("Error fetching user enrollment ID:", error);
+    return null;
+  }
+};
+
+

@@ -50,8 +50,11 @@ const SideBarNav = () => {
 
   return (
     <div className="h-full bg-white border-r flex flex-col overflow-y-auto shadow-md">
-      <div className="p-5 border-b text-2xl text-center font-bold text-[#008080]">
-        BICMAS Sales Academy
+      <div className="p-5 border-b text-2xl text-center font-bold text-[#008080] cursor-pointer">
+        <a href="/">
+          BICMAS Sales Academy
+        </a>
+        
       </div>
       <div className="flex flex-col">
         {menuList.map((item, index) => (

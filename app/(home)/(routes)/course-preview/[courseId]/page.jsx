@@ -14,7 +14,7 @@ const CoursePreview = ({ params }) => {
   const [courseDetail, setCourseDetails] = useState([]);
   const [userCourse, setUserCourse] = useState([]);
 
-  const {user, isLoaded} = useUser()
+  const {user, isLoaded} = useUser();
 
   useEffect(() => {
     if (courseId && isLoaded && user?.primaryEmailAddress?.emailAddress) {
@@ -25,7 +25,7 @@ const CoursePreview = ({ params }) => {
   const getCourse = (id) => {
     if (!user?.primaryEmailAddress.emailAddress) return;
     getCourseById(id, user?.primaryEmailAddress?.emailAddress).then((resp) => {
-      // console.log(resp);
+      console.log(resp);
       setCourseDetails(resp.courseList);
       setUserCourse(resp?.userEnrollCourses[0]);
     });

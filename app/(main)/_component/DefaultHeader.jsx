@@ -54,7 +54,7 @@ const DefaultHeader = () => {
             >
               <li>
                 <a className="py-4 transition-colors duration-300 hover:text-[#008080] focus:text-[#008080] lg:px-4" href="/browse">
-                  Courses
+                  Assigned Courses
                 </a>
               </li>
               <li>
