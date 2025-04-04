@@ -10,7 +10,7 @@ const StatsSection = () => {
     <section className="text-[#9dcad2] body-font bg-[#008080]">
       <div className="px-3 py-24 mx-auto">
         <div className="flex flex-col text-center w-full mb-4">
-          <h1 className="text-4xl font-bold font-sans mb-4 text-white">
+          <h1 className="text-4xl font-bold font-oswald mb-4 text-white">
             Course Categories
           </h1>
         </div>
@@ -21,8 +21,8 @@ const StatsSection = () => {
                 <div className="dot" />
                 <div className="card">
                   <div className="ray" />
-                  <div className="text mb-3">General <br/> Courses</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <div className="text font-oswald mb-3">General Courses</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700 transition duration-300">View more</button>
                   <div className="line topl" />
                   <div className="line leftl" />
                   <div className="line bottoml" />
@@ -37,8 +37,8 @@ const StatsSection = () => {
                 <div className="dot" />
                 <div className="card">
                   <div className="ray" />
-                  <div className="text mb-3">Frontline Sales Team</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
+                  <div className="text font-oswald mb-3">Frontline Sales Team</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition duration-500 hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
                     <a href="/frontline-sales-team">
                       View more
                     </a>
@@ -58,8 +58,8 @@ const StatsSection = () => {
                 <div className="dot" />
                 <div className="card">
                   <div className="ray" />
-                  <div className="text mb-3">Middle Management</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
+                  <div className="text mb-3 font-oswald">Middle Management</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition duration-500 hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
                     <a href="/field-management">
                       View more
                     </a>
@@ -78,8 +78,8 @@ const StatsSection = () => {
                 <div className="dot" />
                 <div className="card">
                   <div className="ray" />
-                  <div className="text mb-2">Senior Management</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
+                  <div className="text mb-2 font-oswald">Senior Management</div>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition duration-500 hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
                     <a href="/senior-management">
                       View more
                     </a>
@@ -175,7 +175,7 @@ const StyledWrapper = styled.div`
 
   .card .text {
     font-weight: bolder;
-    font-size: 1.9rem;
+    font-size: 1.6rem;
     line-heights: 0.5rem;
     background: linear-gradient(45deg, #e5f2f2 4%, #fff, #008080);
     background-clip: text;

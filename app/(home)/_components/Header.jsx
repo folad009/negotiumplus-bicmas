@@ -19,7 +19,7 @@ const Header = () => {
   return (
     <div className="ml-64 p-6 border-b flex items-center justify-between bg-[#094f4f]">
       <SearchBar />
-      <div className="flex items-center gap-4">
+      <div className="flex items-center font-oswald gap-4">
         {user && <span className="text-[14px] font-medium text-white">Hello, {user.firstName}!</span>}
         <UserButton />
       </div>

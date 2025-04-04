@@ -20,7 +20,7 @@ const DefaultHeader = () => {
               id="BICMAS"
               aria-label="BiCMAS Institute"
               aria-current="page"
-              className="flex items-center gap-2 py-3 text-lg whitespace-nowrap focus:outline-none"
+              className="flex items-center font-oswald text-[#008080] gap-2 py-3 text-lg whitespace-nowrap focus:outline-none"
               href="/"
             >
               BICMAS Sales Academy
@@ -48,22 +48,33 @@ const DefaultHeader = () => {
             <ul
               role="menubar"
               aria-label="Select page"
-              className={`flex-1 flex justify-center items-center gap-8 absolute left-0 top-0 z-[-1] h-[28.5rem] w-full bg-white/90 px-8 pb-12 pt-24 font-medium duration-300 lg:relative lg:z-0 lg:flex lg:h-full lg:w-auto lg:items-center lg:bg-transparent lg:px-0 lg:py-0 lg:opacity-100 lg:visible ${
-                isToggleOpen ? "visible opacity-100 backdrop-blur-sm" : "invisible opacity-0"
+              className={`flex-1 flex justify-center font-oswald items-center gap-8 absolute left-0 top-0 z-[-1] h-[28.5rem] w-full bg-white/90 px-8 pb-12 pt-24 font-medium duration-300 lg:relative lg:z-0 lg:flex lg:h-full lg:w-auto lg:items-center lg:bg-transparent lg:px-0 lg:py-0 lg:opacity-100 lg:visible ${
+                isToggleOpen
+                  ? "visible opacity-100 backdrop-blur-sm"
+                  : "invisible opacity-0"
               }`}
             >
               <li>
-                <a className="py-4 transition-colors duration-300 hover:text-[#008080] focus:text-[#008080] lg:px-4" href="/browse">
+                <a
+                  className="py-4 transition-colors duration-300 hover:text-[#008080] focus:text-[#008080] lg:px-4"
+                  href="/browse"
+                >
                   Assigned Courses
                 </a>
               </li>
               <li>
-                <a className="py-4 transition-colors duration-300 hover:text-[#008080] focus:text-[#008080] lg:px-4" href="#">
+                <a
+                  className="py-4 transition-colors duration-300 hover:text-[#008080] focus:text-[#008080] lg:px-4"
+                  href="#"
+                >
                   FAQs
                 </a>
               </li>
               <li>
-                <a className="py-4 transition-colors duration-300 hover:text-[#008080] focus:text-[#008080] lg:px-4" href="#">
+                <a
+                  className="py-4 transition-colors duration-300 hover:text-[#008080] focus:text-[#008080] lg:px-4"
+                  href="#"
+                >
                   Contact
                 </a>
               </li>
@@ -73,12 +84,14 @@ const DefaultHeader = () => {
             <div className="ml-auto">
               {isSignedIn ? (
                 <div className="inline-flex">
-                  <span className="text-[14px] font-medium mr-4">Hello, {user.firstName}!</span>
-                  <UserButton  />
+                  <span className="text-[14px] font-medium font-oswald mr-4">
+                    Hello, {user.firstName}!
+                  </span>
+                  <UserButton />
                 </div>
               ) : (
                 <a href="/sign-in">
-                  <button className="inline-flex h-10 animate-shimmer items-center justify-center rounded-md border border-[#9dcad2] dark:border-slate-800 bg-[linear-gradient(110deg,#008080,45%,#9dcad2,55%,#008080)] dark:bg-[linear-gradient(110deg,#000103,45%,#1e2631,55%,#000103)] bg-[length:200%_100%] px-6 font-medium text-white dark:text-slate-400 transition-colors focus:outline-none focus-visible:ring-2 focus:ring-slate-700 focus:ring-offset-2 focus:ring-offset-slate-400 dark:focus:ring-slate-300">
+                  <button className="inline-flex h-10 animate-shimmer font-oswald items-center justify-center rounded-md border border-[#9dcad2] dark:border-slate-800 bg-[linear-gradient(110deg,#008080,45%,#9dcad2,55%,#008080)] dark:bg-[linear-gradient(110deg,#000103,45%,#1e2631,55%,#000103)] bg-[length:200%_100%] px-6 font-medium text-white dark:text-slate-400 transition-colors focus:outline-none focus-visible:ring-2 focus:ring-slate-700 focus:ring-offset-2 focus:ring-offset-slate-400 dark:focus:ring-slate-300">
                     Login
                   </button>
                 </a>
