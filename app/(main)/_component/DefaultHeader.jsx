@@ -21,7 +21,7 @@ const DefaultHeader = () => {
               aria-label="BiCMAS Institute"
               aria-current="page"
               className="flex items-center gap-2 py-3 text-lg whitespace-nowrap focus:outline-none"
-              href="#"
+              href="/"
             >
               BICMAS Sales Academy
             </a>

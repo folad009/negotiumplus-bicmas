@@ -38,7 +38,12 @@ const StatsSection = () => {
                 <div className="card">
                   <div className="ray" />
                   <div className="text mb-3">Frontline Sales Team</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
+                    <a href="/frontline-sales-team">
+                      View more
+                    </a>
+                    
+                  </button>
                   <div className="line topl" />
                   <div className="line leftl" />
                   <div className="line bottoml" />
@@ -54,7 +59,11 @@ const StatsSection = () => {
                 <div className="card">
                   <div className="ray" />
                   <div className="text mb-3">Middle Management</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
+                    <a href="/field-management">
+                      View more
+                    </a>
+                  </button>
                   <div className="line topl" />
                   <div className="line leftl" />
                   <div className="line bottoml" />
@@ -70,7 +79,12 @@ const StatsSection = () => {
                 <div className="card">
                   <div className="ray" />
                   <div className="text mb-2">Senior Management</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">View more</button>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
+                    <a href="/senior-management">
+                      View more
+                    </a>
+                    
+                  </button>
                   <div className="line topl" />
                   <div className="line leftl" />
                   <div className="line bottoml" />
