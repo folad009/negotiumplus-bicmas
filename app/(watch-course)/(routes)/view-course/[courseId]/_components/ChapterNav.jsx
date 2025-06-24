@@ -5,7 +5,7 @@ import { useEffect, useState, useContext } from "react";
 
 const ChapterNav = ({ course, useCourse, setActiveChapter }) => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const { completedChapter = [], setCompletedChapter } = useContext(
+  const { completedChapter, setCompletedChapter } = useContext(
     CompletedChapterContext
   );
   const router = useRouter();
@@ -19,7 +19,7 @@ const ChapterNav = ({ course, useCourse, setActiveChapter }) => {
       console.warn("⚠️ completedChapter is undefined or not an array.")
       return false;
     }
-    return completedChapter.find((item) => item.chapterId == chapterId);
+    return completedChapter.find((item) => item.chapterId === chapterId);
   };
 
   return (
@@ -49,9 +49,9 @@ const ChapterNav = ({ course, useCourse, setActiveChapter }) => {
           >
             {activeIndex == index ? (
               <PauseCircle />
-            ) : isChapterCompleted(chapter.chapterNumber) ? (
+            ) : isChapterCompleted(chapter.chapterNumber) ? 
               <CheckCircle2 />
-            ) : (
+             : (
               <PlayCircle />
             )}
 

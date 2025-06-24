@@ -1,28 +1,23 @@
-"use client"
-import React, { useEffect, useState } from 'react'
-import { getCourseList } from '@/app/_services'
-import CourseList from './_components/CourseList'
+"use client";
+import React, { useEffect, useState } from "react";
+import { getCourseList } from "@/app/_services";
+import CourseList from "./_components/CourseList";
 
 const Browse = () => {
-
-  const [courses, setCourses] = useState([])
+  const [courses, setCourses] = useState([]);
 
   useEffect(() => {
-    getCourses()
-  }, [])
+    getCourses();
+  }, []);
 
   const getCourses = () => {
-    getCourseList().then(res => {
-      console.log(res)
-      setCourses(res.courseLists)
-    })
-  }
+    getCourseList().then((res) => {
+      console.log(res);
+      setCourses(res.courseLists);
+    });
+  };
 
-  return (
-    <div>
-      {courses ? <CourseList courses={courses} /> : null}
-    </div>
-  )
-}
+  return <div>{courses ? <CourseList courses={courses} /> : null}</div>;
+};
 
-export default Browse
+export default Browse;

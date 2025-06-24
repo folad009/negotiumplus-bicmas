@@ -1,9 +1,16 @@
-import request, { gql } from "graphql-request";
+import { gql, GraphQLClient, request } from 'graphql-request';
 
-const MASTER_URL =
-  "https://ap-south-1.cdn.hygraph.com/content/" +
-  process.env.NEXT_PUBLIC_HYGRAPH_KEY +
-  "/master";
+const MASTER_URL =`https://api-ap-south-1.hygraph.com/v2/${process.env.NEXT_PUBLIC_HYGRAPH_KEY}/master`;
+
+// Unauthenticated client (for safe public queries)
+const queryClient = new GraphQLClient(MASTER_URL);
+
+// Authenticated client (for mutations or sensitive data)
+const mutationClient = new GraphQLClient(MASTER_URL, {
+  headers: {
+    Authorization: `Bearer ${process.env.HYGRAPH_MUTATION_TOKEN}`,
+  },
+});
 
 export const getCourseList = async () => {
   const query = gql`
@@ -25,11 +32,10 @@ export const getCourseList = async () => {
 };
 
 export const getCourseById = async (id, userEmail) => {
-  const query =
-    gql`
+  const query = gql`
     query course {
-      courseList(where: { id: "`+id+`" }) {
-        chapter (first: 20) {
+      courseList(where: { id: "${id}" }) {
+        chapter(first: 20) {
           ... on Chapter {
             id
             name
@@ -47,10 +53,10 @@ export const getCourseById = async (id, userEmail) => {
           url
         }
       }
-      userEnrollCourses(where: {courseId: "`+id+`", userEmail: "`+userEmail+`"}) {
+      userEnrollCourses(where: { courseId: "${id}", userEmail: "${userEmail}" }) {
         courseId
         userEmail
-        id
+        expirationDate
         completedChapter {
           ... on CompletedChapter {
             chapterId
@@ -65,15 +71,31 @@ export const getCourseById = async (id, userEmail) => {
 };
 
 export const StartCourse = async (courseId, userEmail) => {
+
+  const expirationDate = new Date();
+  expirationDate.setDate(expirationDate.getDate() + 10); // Set expiration date to 10 days from now
+  const expirationISO = expirationDate.toISOString();
+
   const mutationQuery =
     gql`
-  mutation StartCourse {
-  createUserEnrollCourse(data: {courseId: "`+courseId+`", userEmail: "`+userEmail+`"}) {
+  mutation StartCourse ($courseId: String!, $userEmail: String!, $expirationDate: DateTime!) {
+  createUserEnrollCourse( data: {
+    courseId: $courseId,
+    userEmail: $userEmail,
+    expirationDate: $expirationDate,
+  }) {
    id
   }
 }
 `;
-  const result = await request(MASTER_URL, mutationQuery);
+
+  const variables = {
+    courseId,
+    userEmail,
+    expirationDate: expirationISO,
+  }
+
+  const result = await request(MASTER_URL, mutationQuery, variables);
   return result;
 };
 
@@ -91,38 +113,47 @@ export const PublishCourse = async (id) => {
     const result = await request(MASTER_URL, mutationQuery, variables);
 
     if (!result?.publishUserEnrollCourse?.id) {
-      throw new Error("❌ Failed to publish course");
+      throw new Error("Failed to publish course");
     }
 
-    console.log("✅ Course Published:", result.publishUserEnrollCourse.id);
+    console.log("Course Published:", result.publishUserEnrollCourse.id);
     return result;
   } catch (error) {
-    console.error("⚠️ Error in PublishCourse:", error);
+    console.error("Error in PublishCourse:", error);
     return null;
   }
 };
 
 export const markCompletedChapter = async (recordId, chapterNumber) => {
-  const mutationQuery = gql`
-  mutation MarkChapterComplete {
-  updateUserEnrollCourse(
-    where: {id: "`+recordId+`"}
-    data: {completedChapter: {create: {CompletedChapter: {data: {chapterId: "`+chapterNumber+`"}}}}}
-  ) {
-    id
-  }
-  publishManyUserEnrollCoursesConnection(to: PUBLISHED) {
-    edges {
-      node {
+  const mutation = gql`
+    mutation MarkChapterComplete($id: ID!, $chapterNumber: String!) {
+      updateUserEnrollCourse(
+        where: { id: $id }
+        data: {
+          completedChapter: {
+            create: {
+              CompletedChapter: { data: { chapterId: $chapterNumber } }
+            }
+          }
+        }
+      ) {
         id
       }
     }
+  `;
+  const variables = {
+    id: recordId,
+    chapterNumber: chapterNumber.toString(),
+  };
+  try {
+    const result = await mutationClient.request(mutation, variables);
+    console.log("Chapter marked complete:", result);
+    return result;
+  } catch (error) {
+    console.error("Error marking chapter complete:", error.response?.errors || error);
+    throw error;
   }
-}
-  `
-  const result = await request(MASTER_URL, mutationQuery);
-  return result;
-}
+};
 
 export const GetUserCourseList = async (userEmail) => {
   const query = gql`

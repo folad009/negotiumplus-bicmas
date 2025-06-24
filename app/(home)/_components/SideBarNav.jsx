@@ -1,5 +1,5 @@
 "use client";
-import { Layout, Mail, Search, ShipWheel } from "lucide-react";
+import { Layout, Search, ShipWheel } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation"; 
 import React, { useEffect, useState } from "react";
 
