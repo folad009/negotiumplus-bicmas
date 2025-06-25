@@ -3,7 +3,7 @@ import { gql, GraphQLClient, request } from 'graphql-request';
 const MASTER_URL =`https://api-ap-south-1.hygraph.com/v2/${process.env.NEXT_PUBLIC_HYGRAPH_KEY}/master`;
 
 // Unauthenticated client (for safe public queries)
-const queryClient = new GraphQLClient(MASTER_URL);
+// const queryClient = new GraphQLClient(MASTER_URL);
 
 // Authenticated client (for mutations or sensitive data)
 const mutationClient = new GraphQLClient(MASTER_URL, {
@@ -125,7 +125,7 @@ export const PublishCourse = async (id) => {
 };
 
 export const markCompletedChapter = async (recordId, chapterNumber) => {
-  const mutation = gql`
+  const createMutation = gql`
     mutation MarkChapterComplete($id: ID!, $chapterNumber: String!) {
       updateUserEnrollCourse(
         where: { id: $id }
@@ -137,23 +137,45 @@ export const markCompletedChapter = async (recordId, chapterNumber) => {
           }
         }
       ) {
-        id
+        completedChapter {
+          id
+        }
       }
     }
   `;
+
+  const publishMutation = gql`
+    mutation PublishCompletedChapter($id: ID!) {
+      publishCompletedChapter(where: { id: $id }, to: PUBLISHED) {
+        id
+        stage
+      }
+    }
+  `;
+
   const variables = {
     id: recordId,
     chapterNumber: chapterNumber.toString(),
   };
+
   try {
-    const result = await mutationClient.request(mutation, variables);
-    console.log("Chapter marked complete:", result);
-    return result;
+    const createResult = await mutationClient.request(createMutation, variables);
+    const completedChapterId = createResult.updateUserEnrollCourse.completedChapter[0]?.id;
+
+    if (!completedChapterId) throw new Error("CompletedChapter ID not found");
+
+    const publishResult = await mutationClient.request(publishMutation, {
+      id: completedChapterId,
+    });
+
+    console.log("Chapter marked complete and published:", publishResult);
+    return publishResult;
   } catch (error) {
     console.error("Error marking chapter complete:", error.response?.errors || error);
     throw error;
   }
 };
+
 
 export const GetUserCourseList = async (userEmail) => {
   const query = gql`

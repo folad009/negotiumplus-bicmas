@@ -16,22 +16,26 @@ const ChapterNav = ({ course, useCourse, setActiveChapter }) => {
 
   const isChapterCompleted = (chapterId) => {
     if (!completedChapter || !Array.isArray(completedChapter)) {
-      console.warn("⚠️ completedChapter is undefined or not an array.")
+      console.warn("⚠️ completedChapter is undefined or not an array.");
       return false;
     }
-    return completedChapter.find((item) => item.chapterId === chapterId);
+    return completedChapter.find(
+      (item) => item.chapterId === chapterId.toString()
+    );
   };
 
   return (
     <div className="min-h-screen">
       <div className="border-b p-5 flex justify-between items-center">
-      <button
+        <button
           onClick={() => router.back()}
           className="text-[16px] text-[#008080] hover:underline"
         >
           Back
         </button>
-        <h2 className="font-medium text-[20px] text-center">{course.courseName}</h2>
+        <h2 className="font-medium text-[20px] text-center">
+          {course.courseName}
+        </h2>
       </div>
       <div>
         {course.chapter.map((chapter, index) => (
@@ -41,18 +45,23 @@ const ChapterNav = ({ course, useCourse, setActiveChapter }) => {
               setActiveIndex(index);
               setActiveChapter(chapter);
             }}
-            className={ `flex gap-2 p-2 text-black px-5 text-[16px] cursor-pointer hover:bg-[#008080] hover:text-white ${
-              isChapterCompleted(chapter.chapterNumber) && activeIndex != index
-                ? "bg-[#008080] text-[#fff]"
-                : null
-            } ${activeIndex == index ? "bg-[#e5f2f2] text-[#008080]" : null }` }
+            className={`
+  flex gap-2 p-2 text-black px-5 text-[16px] cursor-pointer 
+  hover:bg-[#008080] hover:text-white
+  ${activeIndex === index ? "bg-[#e5f2f2] text-[#008080]" : ""}
+  ${
+    isChapterCompleted(chapter.chapterNumber) && activeIndex !== index
+      ? "bg-[#008080] text-white"
+      : ""
+  }
+`}
           >
-            {activeIndex == index ? (
-              <PauseCircle />
-            ) : isChapterCompleted(chapter.chapterNumber) ? 
-              <CheckCircle2 />
-             : (
-              <PlayCircle />
+            {activeIndex === index ? (
+              <PauseCircle className="text-[#008080]" />
+            ) : isChapterCompleted(chapter.chapterNumber) ? (
+              <CheckCircle2 className="text-white" />
+            ) : (
+              <PlayCircle className="text-white" />
             )}
 
             <h2>{chapter.name}</h2>

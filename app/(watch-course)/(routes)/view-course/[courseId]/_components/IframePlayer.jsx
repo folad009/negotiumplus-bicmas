@@ -17,28 +17,30 @@ const IframePlayer = ({ userCourse, activeChapter }) => {
    * updating the completedChapter state and making a server call to mark the chapter as completed.
    */
   const  markChapterCompleted = async () => {
-    if(!completedChapter?.length) {
-      setCompletedChapter([])
+    if (!userCourse?.[0]?.id || !activeChapter?.chapterNumber) {
+      console.warn("Missing course enrollment or chapter data.")
     }
-    
-    setCompletedChapter(
-      [...completedChapter, {
-        chapterId: activeChapter?.chapterNumber + ""
-      }]
-    ) 
 
-    console.log(completedChapter)
-    console.log("🚀 Debugging userCourse:", userCourse);
-    console.log("🚀 Debugging activeChapter:", activeChapter);
-    console.log("🚀 userCourse?.Id:", userCourse[0]?.id);
+    const chapterIdString = activeChapter.chapterNumber.toString();
 
+    const alreadyCompleted = completedChapter.some(
+      (chapter) => chapter.chapterId === chapterIdString
+    )
 
+    if(alreadyCompleted) {
+      console.log("chapter already marked as completed");
+      return;
+    }
 
     try {
-      const response = await markCompletedChapter(userCourse[0]?.id, activeChapter?.chapterNumber);
-      console.log("Server Response:", response);
+      setCompletedChapter((prev) => [
+        ...prev,
+        { chapterId: chapterIdString}
+      ])
+      const response = await markCompletedChapter(userCourse[0].id, chapterIdString)
+      console.log("Chapter marked as completed:", response);
     } catch (error) {
-      console.error("Error marking chapter completed:", error);
+      console.error("Error marking chapter as completed:", error);
     }
 
   }
