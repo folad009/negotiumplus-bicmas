@@ -1,7 +1,7 @@
-import DefaultFooter from "./(main)/_component/DefaultFooter";
-import DefaultHeader from "./(main)/_component/DefaultHeader";
-import HeroSection from "./(main)/_component/HeroSection";
-import StatsSection from "./(main)/_component/StatsSection";
+import DefaultFooter from "../components/DefaultFooter";
+import DefaultHeader from "../components/DefaultHeader";
+import HeroSection from "../components/HeroSection";
+import StatsSection from "../components/StatsSection";
 
 export default function Home() {
   return (

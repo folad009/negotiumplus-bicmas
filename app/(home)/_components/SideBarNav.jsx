@@ -2,6 +2,7 @@
 import { Layout, Search, ShipWheel } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation"; 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 
 const SideBarNav = () => {
   const router = useRouter(); 
@@ -44,9 +45,9 @@ const SideBarNav = () => {
 
   return (
     <div className="h-full bg-white border-r flex flex-col overflow-y-auto shadow-md">
-      <div className="p-5 border-b text-xl text-center font-bold text-[#008080] font-oswald cursor-pointer">
+      <div className="p-5 border-b cursor-pointer">
         <a href="/">
-          BICMAS Sales Academy
+          <Image src="/assets/img/negotiumplus-logo.png" alt="CareerXpress Logo" width={200} height={200} />
         </a>
         
       </div>
@@ -54,8 +55,8 @@ const SideBarNav = () => {
         {menuList.map((item, index) => (
           <div
             key={item.id}
-            className={`flex gap-2 items-center p-4 px-6 text-gray-500 hover:bg-[#008080] font-oswald hover:text-white cursor-pointer ${
-              activeIndex === index ? "bg-[#008080] text-white" : ""
+            className={`flex gap-2 items-center p-4 px-6 text-gray-500 hover:bg-[#0d4e6a] font-oswald hover:text-white cursor-pointer ${
+              activeIndex === index ? "bg-[#117da4] text-white" : ""
             }`}
             onClick={() => handleNavigation(item.path, index)}
           >

@@ -1,7 +1,7 @@
 import React from "react";
 import FrontLineSaleTeam from "../../_component/CourseCategories/FrontLineSaleTeam";
-import DefaultHeader from "../../_component/DefaultHeader";
-import DefaultFooter from "../../_component/DefaultFooter";
+import DefaultHeader from "../../../../components/DefaultHeader";
+import DefaultFooter from "../../../../components/DefaultFooter";
 
 const FrontlineSalesPage = () => {
   return (

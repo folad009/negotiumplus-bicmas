@@ -1,6 +1,6 @@
 import React from "react";
-import DefaultHeader from "../../_component/DefaultHeader";
-import DefaultFooter from "../../_component/DefaultFooter";
+import DefaultHeader from "../../../../components/DefaultHeader";
+import DefaultFooter from "../../../../components/DefaultFooter";
 import FieldManagement from "../../_component/CourseCategories/FieldManagement";
 
 const FieldManagementPage = () => {

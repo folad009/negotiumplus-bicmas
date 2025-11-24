@@ -7,7 +7,7 @@ const StatsSection = () => {
   // const count = useMotionValue(0)
   //const rounded = useTransform(() => Math.round(count.get()))
   return (
-    <section className="text-[#9dcad2] body-font bg-[#008080]">
+    <section className="text-[#9dcad2] body-font bg-[#117da4]">
       <div className="px-3 py-24 mx-auto">
         <div className="flex flex-col text-center w-full mb-4">
           <h1 className="text-4xl font-bold font-oswald mb-4 text-white">
@@ -22,7 +22,7 @@ const StatsSection = () => {
                 <div className="card">
                   <div className="ray" />
                   <div className="text font-oswald mb-3">General Courses</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700 transition duration-300">View more</button>
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white hover:bg-[#117da4] hover:text-white focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700 transition duration-300">View more</button>
                   <div className="line topl" />
                   <div className="line leftl" />
                   <div className="line bottoml" />
@@ -38,7 +38,7 @@ const StatsSection = () => {
                 <div className="card">
                   <div className="ray" />
                   <div className="text font-oswald mb-3">Frontline Sales Team</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition duration-500 hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition duration-500 hover:bg-[#117da4] hover:text-white focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
                     <a href="/frontline-sales-team">
                       View more
                     </a>
@@ -59,7 +59,7 @@ const StatsSection = () => {
                 <div className="card">
                   <div className="ray" />
                   <div className="text mb-3 font-oswald">Middle Management</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition duration-500 hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition duration-500 hover:bg-[#117da4] hover:text-white focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
                     <a href="/field-management">
                       View more
                     </a>
@@ -79,7 +79,7 @@ const StatsSection = () => {
                 <div className="card">
                   <div className="ray" />
                   <div className="text mb-2 font-oswald">Senior Management</div>
-                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition duration-500 hover:bg-gray-100 hover:text-[#008080] focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
+                  <button className="cursor-pointer rounded-md px-8 py-2 text-sm font-semibold text-white transition duration-500 hover:bg-[#117da4] hover:text-white focus:outline-none focus:ring-gray-400 focus-visible:ring-2 dark:text-white dark:hover:bg-gray-900 dark:focus:ring-gray-700">
                     <a href="/senior-management">
                       View more
                     </a>
@@ -106,7 +106,7 @@ const StyledWrapper = styled.div`
     height: 250px;
     border-radius: 10px;
     padding: 1px;
-    background: radial-gradient(circle 230px at 0% 0%, #ffffff, #008080);
+    background: radial-gradient(circle 230px at 0% 0%, #0d4e6a, #1d1d1b);
     position: relative;
   }
 
@@ -150,7 +150,7 @@ const StyledWrapper = styled.div`
     border-radius: 9px;
     border: solid 1px #202222;
     background-size: 20px 20px;
-    background: radial-gradient(circle 280px at 0% 0%, #008080, #094f4f);
+    background: radial-gradient(circle 280px at 0% 0%, #0d4e6a, #1d1d1b);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -163,9 +163,9 @@ const StyledWrapper = styled.div`
     height: 45px;
     border-radius: 100px;
     position: absolute;
-    background-color: #e5f2f2;
+    background-color: #0d4e6a;
     opacity: 0.4;
-    box-shadow: 0 0 50px #fff;
+    box-shadow: 0 0 50px #1d1d1b;
     filter: blur(10px);
     transform-origin: 10%;
     top: 0%;
@@ -190,23 +190,23 @@ const StyledWrapper = styled.div`
   }
   .topl {
     top: 10%;
-    background: linear-gradient(90deg, #008080 30%, #e5f2f2 70%);
+    background: linear-gradient(90deg, #117da4 30%, #e5f2f2 70%);
   }
   .bottoml {
     bottom: 10%;
-    background: linear-gradient(180deg, #e5f2f2 30%, #008080 70%);
+    background: linear-gradient(180deg, #117da4 30%, #008080 70%);
   }
   .leftl {
     left: 10%;
     width: 1px;
     height: 100%;
-    background: linear-gradient(180deg, #e5f2f2 30%, #008080 70%);
+    background: linear-gradient(180deg, #117da4 30%, #008080 70%);
   }
   .rightl {
     right: 10%;
     width: 1px;
     height: 100%;
-    background: linear-gradient(180deg, #e5f2f2 30%, #008080 70%);
+    background: linear-gradient(180deg, #117da4 30%, #008080 70%);
   }
 `;
 

@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { useUser, UserButton } from "@clerk/nextjs";
+import Image from "next/image";
 
 const DefaultHeader = () => {
   const { isSignedIn, user } = useUser();
@@ -23,7 +24,7 @@ const DefaultHeader = () => {
               className="flex items-center font-oswald text-[#008080] gap-2 py-3 text-lg whitespace-nowrap focus:outline-none"
               href="/"
             >
-              BICMAS Sales Academy
+              <Image src="/assets/img/negotiumplus-logo.png" alt="CareerXpress Logo" width={200} height={200} />
             </a>
 
             {/* Mobile Toggle Button */}
@@ -91,7 +92,7 @@ const DefaultHeader = () => {
                 </div>
               ) : (
                 <a href="/sign-in">
-                  <button className="inline-flex h-10 animate-shimmer font-oswald items-center justify-center rounded-md border border-[#9dcad2] dark:border-slate-800 bg-[linear-gradient(110deg,#008080,45%,#9dcad2,55%,#008080)] dark:bg-[linear-gradient(110deg,#000103,45%,#1e2631,55%,#000103)] bg-[length:200%_100%] px-6 font-medium text-white dark:text-slate-400 transition-colors focus:outline-none focus-visible:ring-2 focus:ring-slate-700 focus:ring-offset-2 focus:ring-offset-slate-400 dark:focus:ring-slate-300">
+                  <button className="inline-flex h-10 animate-shimmer font-oswald items-center justify-center rounded-md border border-[#9dcad2] dark:border-slate-800 bg-[linear-gradient(110deg,#256ca6,45%,#9dcad2,55%,#256ca6)] dark:bg-[linear-gradient(110deg,#000103,45%,#1e2631,55%,#000103)] bg-[length:200%_100%] px-6 font-medium text-white dark:text-slate-400 transition-colors focus:outline-none focus-visible:ring-2 focus:ring-slate-700 focus:ring-offset-2 focus:ring-offset-slate-400 dark:focus:ring-slate-300">
                     Login
                   </button>
                 </a>
